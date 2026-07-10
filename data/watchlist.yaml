@@ -1,0 +1,49 @@
+# Your tiered watchlist — maintained by the Watchlist Curator skill.
+#
+# Per sector, ~10 names in 3 risk tiers:
+#   tier_1_anchor    = safest: mega-cap, profitable, low debt, wide moat
+#   tier_2_core      = large-cap growth, strong but pricier
+#   tier_3_satellite = volatile / high-beta but STILL profitable (the "unsafe but profitable" bucket)
+#
+# Rule: no pure speculation. Every name should make money (positive earnings or FCF).
+# curate.py re-scores these on fresh data and flags any that break the rule.
+
+technology:
+  tier_1_anchor:    [MSFT, AAPL, GOOGL]
+  tier_2_core:      [NVDA, AVGO, META]
+  tier_3_satellite: [PLTR, CRWD, NOW, NET]
+
+semiconductors:
+  tier_1_anchor:    [TSM, AVGO]
+  tier_2_core:      [NVDA, AMD, ASML]
+  tier_3_satellite: [MU, ARM, MRVL, SMCI]
+
+ai_infrastructure:   # the downstream power/cooling play
+  tier_1_anchor:    [ETN, CEG]
+  tier_2_core:      [VRT, GEV, VST]
+  tier_3_satellite: [POWL, TLN, NRG, CCJ]
+
+energy:
+  tier_1_anchor:    [XOM, CVX]
+  tier_2_core:      [COP, EOG, SLB]
+  tier_3_satellite: [OXY, DVN, FANG, MPC]
+
+defense:
+  tier_1_anchor:    [LMT, RTX, NOC]
+  tier_2_core:      [GD, LHX]
+  tier_3_satellite: [HWM, AXON, KTOS]
+
+financials:
+  tier_1_anchor:    [JPM, V, MA]
+  tier_2_core:      [GS, MS, BAC]
+  tier_3_satellite: [SOFI, COIN, HOOD]
+
+healthcare:
+  tier_1_anchor:    [UNH, JNJ, LLY]
+  tier_2_core:      [ABBV, MRK, ISRG]
+  tier_3_satellite: [VRTX, REGN, MRNA]
+
+consumer:
+  tier_1_anchor:    [COST, WMT, PG]
+  tier_2_core:      [AMZN, HD, MCD]
+  tier_3_satellite: [NKE, SBUX, CMG, LULU]

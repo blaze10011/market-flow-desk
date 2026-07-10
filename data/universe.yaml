@@ -1,0 +1,71 @@
+# The market map the scanners read from.
+# Edit freely — add sectors, thematic baskets, or new themes and the
+# scripts pick them up automatically.
+
+benchmark: SPY            # everything is measured "relative strength vs" this
+
+# The 11 GICS sectors via SPDR ETFs — the backbone of the rotation scan.
+sector_etfs:
+  Technology:        XLK
+  Energy:            XLE
+  Financials:        XLF
+  Health Care:       XLV
+  Industrials:       XLI
+  Cons. Staples:     XLP
+  Cons. Discretion.: XLY
+  Utilities:         XLU
+  Real Estate:       XLRE
+  Materials:         XLB
+  Communication:     XLC
+
+# Thematic baskets — the "where's the action" narratives you care about.
+# These ride alongside the sectors in the same rotation table.
+thematic_etfs:
+  Defense:           ITA
+  Semiconductors:    SMH
+  Nuclear/Uranium:   URA
+  Solar/Clean:       TAN
+  Metals & Mining:   XME
+  Gold:              GLD
+  Biotech:           IBB
+  Innovation/Spec:   ARKK
+  Cybersecurity:     CIBR
+
+# Themes = value chains. Thematic Flow maps a catalyst to these tiers and
+# checks live momentum to see which links are actually moving.
+themes:
+  ai_capex:
+    name: "AI capex super-cycle (OpenAI/Anthropic > $1T)"
+    note: "Everyone sees the chips. The money also flows downstream to the power and cooling that runs the data centers."
+    chain:
+      1_chips:            [NVDA, AVGO, AMD]
+      2_chip_supply:      [TSM, ASML, MU, ARM]
+      3_datacenter_power: [VRT, ETN, GEV, POWL]
+      4_electricity_gen:  [CEG, VST, TLN, NRG]
+      5_raw_inputs:       [URA, FCX, CCJ]
+
+  conflict:
+    name: "Geopolitical conflict / war"
+    note: "Classic risk-off rotation: defense + energy + safe havens up, growth/tech pressured."
+    chain:
+      1_defense:     [LMT, RTX, NOC, GD, ITA]
+      2_energy:      [XOM, CVX, OXY, XLE]
+      3_safe_haven:  [GLD, TLT]
+      4_under_press: [XLK, ARKK]
+
+  rate_cuts:
+    name: "Fed easing / falling rates"
+    note: "Lower rates favor long-duration growth, small caps, real estate, gold."
+    chain:
+      1_growth:      [XLK, ARKK, NVDA]
+      2_small_caps:  [IWM]
+      3_rate_sens:   [XLRE, XLU]
+      4_gold:        [GLD]
+
+  reshoring:
+    name: "US manufacturing reshoring / industrial buildout"
+    note: "Onshoring + grid/infra spend lifts industrials, electrical, materials."
+    chain:
+      1_industrials: [XLI, ETN, EMR]
+      2_electrical:  [POWL, GEV, PWR]
+      3_materials:   [XLB, FCX, NUE]

@@ -1,0 +1,7 @@
+# Market-wide events that move EVERYTHING (Fed, inflation, jobs).
+# Earnings dates are pulled automatically per-stock; these macro ones are
+# maintained here — refresh every few weeks (or ask me to update them).
+events:
+  - { date: 2026-07-02, name: "Jobs report — June Employment Situation (8:30am ET)" }
+  - { date: 2026-07-15, name: "CPI inflation report — June data (approx, verify)" }
+  - { date: 2026-07-29, name: "FOMC rate decision (2pm ET) + press conference" }
